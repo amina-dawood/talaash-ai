@@ -365,14 +365,14 @@ export default function DashboardHome({
 
   return (
     <div className="space-y-5">
-      {/* 1. Cosmic Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1A134B] via-[#3A239E] to-[#6A48FF] text-white shadow-[0_14px_38px_rgba(62,38,168,0.22)]">
+      {/* 1. Executive Midnight-Indigo Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#4338CA] text-white shadow-[0_14px_38px_rgba(30,27,75,0.22)]">
         <img
           src="/images/hero-banner.jpg"
           alt=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#161042] via-[#271872]/90 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#1E1B4B]/90 to-[#312E81]/25" />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 px-6 py-7 sm:px-8 sm:py-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -414,23 +414,35 @@ export default function DashboardHome({
                     ? onOpenCvUpload()
                     : onNavigate(stageMeta.primaryNav)
                 }
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1A134B] shadow-md transition hover:bg-violet-50"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
               >
                 {stageMeta.primaryNav === "cv" ? (
-                  <Upload className="h-3.5 w-3.5" />
+                  <Upload className="h-3.5 w-3.5 text-indigo-600" />
                 ) : (
-                  <Sparkles className="h-3.5 w-3.5 text-[#6C47FF]" />
+                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
                 )}
                 {stageMeta.primaryAction}
               </button>
-              <button
-                type="button"
-                onClick={onOpenCvUpload}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                Upload Your CV
-              </button>
+
+              {stageMeta.primaryNav === "cv" ? (
+                <button
+                  type="button"
+                  onClick={() => onNavigate("radar")}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20"
+                >
+                  Explore Opportunities
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenCvUpload}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/20"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  Upload Your CV
+                </button>
+              )}
             </div>
           </div>
 
@@ -639,7 +651,7 @@ export default function DashboardHome({
         </div>
 
         {/* AI Career Assistant (Live Mini-Chat Card) */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#23145C] via-[#4527BC] to-[#6E4EFF] p-5 text-white shadow-[0_10px_30px_rgba(69,39,188,0.22)] lg:col-span-4">
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#4338CA] p-5 text-white shadow-[0_10px_30px_rgba(30,27,75,0.2)] lg:col-span-4">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-sm font-bold text-white">
               <Sparkles className="h-4 w-4 text-violet-200" />
@@ -804,28 +816,28 @@ export default function DashboardHome({
           </div>
         </div>
 
-        {/* Cosmic Promo / Sync Card */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#16103C] via-[#2B1B72] to-[#5633E0] p-5 text-white shadow-[0_10px_28px_rgba(43,27,114,0.22)] lg:col-span-3">
+        {/* Account Sync / Copilot Card */}
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#312E81] p-5 text-white shadow-[0_10px_28px_rgba(15,23,42,0.2)] lg:col-span-3">
           <div>
             <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
               <Crown className="h-5 w-5" />
             </div>
             <h3 className="mt-3 text-base font-extrabold leading-snug">
-              {user ? "Workspace Synced" : "Unlock Full Potential"}
+              {user ? "Account Synced" : "Save Your Progress"}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-violet-200/90">
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
               {user
-                ? `Signed in as ${user.name}. Your CVs, drafts, and tracked items are safely stored.`
-                : "Sign in to sync your tailored PDF/DOCX CVs, mock interviews, and tracker in SQLite."}
+                ? `Signed in as ${user.name}. Your CVs, drafts, and tracked items are safely saved.`
+                : "Sign in to keep your tailored PDF/DOCX CVs, mock interviews, and tracked opportunities saved."}
             </p>
           </div>
 
           <button
             type="button"
             onClick={user ? () => onNavigate("copilot") : onOpenAuth}
-            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#1A134B] shadow-sm transition hover:bg-violet-50"
+            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0F172A] shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-50"
           >
-            {user ? "Open AI Copilot" : "Sign In / Sync Free"}
+            {user ? "Open AI Copilot" : "Sign In Free"}
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>

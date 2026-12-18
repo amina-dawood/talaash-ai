@@ -78,7 +78,7 @@ export default function AuthDialog({ open, onClose, onAuthSuccess, onNotifyToast
               {mode === "register" ? "Create your account" : "Sign in to TALAASH AI"}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              Sync your CV, tracked applications, and AI drafts in SQLite.
+              Save your CV, tracked applications, roadmaps, and AI drafts securely across sessions.
             </p>
           </div>
           <button

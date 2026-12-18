@@ -456,21 +456,21 @@ export default function HomePage() {
     : "TA";
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-gradient-to-b from-[#151230] via-[#121028] to-[#0E0C22] text-slate-200">
+    <div className="flex h-full flex-col justify-between bg-gradient-to-b from-[#0F172A] via-[#111827] to-[#0B1120] text-slate-200">
       <div className="p-4">
         <button
           type="button"
           onClick={() => setActiveNav("dashboard")}
           className="flex w-full items-center gap-2.5 px-2 py-1.5 text-left"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7B5CFF] to-[#5232E8] text-white shadow-lg shadow-violet-900/50">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/60">
             <Rocket className="h-4.5 w-4.5" />
           </div>
           <div>
             <div className="text-base font-extrabold tracking-tight text-white">
               Talash AI
             </div>
-            <div className="text-[10px] font-medium text-violet-300/80">
+            <div className="text-[10px] font-medium text-indigo-300/80">
               Grow. Match. Achieve.
             </div>
           </div>
@@ -490,7 +490,7 @@ export default function HomePage() {
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
                   active
-                    ? "bg-gradient-to-r from-[#6C47FF] to-[#8C68FF] text-white shadow-[0_6px_18px_rgba(108,71,255,0.42)]"
+                    ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-[0_6px_18px_rgba(79,70,229,0.4)]"
                     : "text-slate-300 hover:bg-white/6 hover:text-white"
                 }`}
               >
@@ -530,7 +530,7 @@ export default function HomePage() {
             <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2">
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
                 <Database className="h-3 w-3" />
-                SQLite Synced
+                Account Synced
               </span>
               <button
                 type="button"
@@ -543,18 +543,18 @@ export default function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-violet-400/25 bg-gradient-to-br from-[#271C59] to-[#19143B] p-3.5">
+          <div className="rounded-2xl border border-indigo-400/20 bg-gradient-to-br from-[#1E1B4B] to-[#0F172A] p-3.5">
             <div className="flex items-center gap-2 text-xs font-bold text-white">
               <Crown className="h-4 w-4 text-amber-400" />
               Save Your Journey
             </div>
-            <p className="mt-1 text-[11px] leading-snug text-violet-200/80">
-              Sign in to sync your roadmap, CV, and tracked items in SQLite.
+            <p className="mt-1 text-[11px] leading-snug text-slate-300">
+              Sign in to keep your roadmap, CV, and tracked items saved across visits.
             </p>
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#F9D9B8] to-[#F3B5F7] px-3 py-1.5 text-[11px] font-extrabold text-[#1A134B] transition hover:opacity-95"
+              className="mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#0F172A] transition hover:bg-indigo-50"
             >
               Sign In Free →
             </button>
@@ -583,7 +583,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F4F5FB] text-slate-900">
+    <div className="flex min-h-screen bg-[#F5F7FB] text-slate-900">
       <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {SidebarContent}
       </aside>
@@ -610,7 +610,7 @@ export default function HomePage() {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/70 bg-[#F4F5FB]/90 px-4 py-3 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[#F5F7FB]/90 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
