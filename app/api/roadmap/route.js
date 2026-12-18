@@ -96,8 +96,88 @@ function fallbackCareers(answers = {}) {
   return { careers: list.sort((a, b) => b.match - a.match) };
 }
 
-function fallbackRoadmap(goal, stage) {
+function fallbackRoadmap(goal, stage, lang = "en") {
   const target = goal || "AI & Software Engineering";
+  if (lang === "ur") {
+    return {
+      title: `Aap Ka Learning Roadmap: ${target}`,
+      subtitle: `${stage || "University student"} ke liye 6-month plan`,
+      milestones: [
+        {
+          id: "m1",
+          phase: "Month 1",
+          title: "Programming Aur Git Ki Bunyad",
+          level: "Beginner",
+          skills: ["Python", "Git & GitHub", "Problem Solving"],
+          resources: [
+            { name: "CS50P — Harvard Free Python Course", type: "Free" },
+            { name: "GitHub Skills Interactive Labs", type: "Practice" },
+          ],
+          miniProject: "Apna pehla Python CLI Study Tracker bana kar GitHub par upload karein.",
+          opportunityLink: "Beginner hackathons aur university coding societies",
+        },
+        {
+          id: "m2",
+          phase: "Month 2",
+          title: "SQL, APIs Aur Data Handling",
+          level: "Beginner",
+          skills: ["SQL", "REST APIs", "JSON"],
+          resources: [
+            { name: "SQLBolt Interactive Lessons", type: "Free" },
+            { name: "FastAPI Official Tutorial", type: "Docs" },
+          ],
+          miniProject: "Student Opportunity Search API banayein jo SQLite aur JSON se data filter kare.",
+          opportunityLink: "Open-source beginner contributions",
+        },
+        {
+          id: "m3",
+          phase: "Month 3",
+          title: "Core Specialization Aur Frameworks",
+          level: "Intermediate",
+          skills: ["Pandas", "Machine Learning / React", "Testing"],
+          resources: [
+            { name: "Kaggle Learn Micro-Courses", type: "Free Certificate" },
+            { name: "freeCodeCamp Curriculum", type: "Free" },
+          ],
+          miniProject: "Campus problem solve karne wali full-stack ya AI web app banayein.",
+          opportunityLink: "Summer internships aur Ignite FYP grants",
+        },
+        {
+          id: "m4",
+          phase: "Month 4",
+          title: "Portfolio-Worthy Flagship Project",
+          level: "Intermediate",
+          skills: ["System Design", "Deployment", "Documentation"],
+          resources: [
+            { name: "Awesome README Templates", type: "Guide" },
+            { name: "Vercel Free Hosting Docs", type: "Deploy" },
+          ],
+          miniProject: "Apna best project live deploy karein with demo video aur clear metrics.",
+          opportunityLink: "GSoC / Outreachy global remote internships",
+        },
+        {
+          id: "m5",
+          phase: "Month 5",
+          title: "CV Polish Aur Professor Outreach",
+          level: "Career Ready",
+          skills: ["ATS Resume", "SOP Writing", "Cold Emails"],
+          resources: [{ name: "Talash AI Copilot (CV + SOP)", type: "Built-in" }],
+          miniProject: "3 target opportunities ke liye tailored CV aur SOP tayar karein.",
+          opportunityLink: "DAAD RISE, Mitacs Globalink, IEEE/ACM Conferences",
+        },
+        {
+          id: "m6",
+          phase: "Month 6",
+          title: "Mock Interviews Aur Applications",
+          level: "Launch",
+          skills: ["STAR Method", "Technical Interviews", "Tracking"],
+          resources: [{ name: "Talash Live Voice Interview Coach", type: "Built-in" }],
+          miniProject: "4 voice mock interviews complete karein aur 5 tracked applications submit karein.",
+          opportunityLink: "Fully funded scholarships aur international remote internships",
+        },
+      ],
+    };
+  }
   return {
     title: `Personalized Roadmap: ${target}`,
     subtitle: `Tailored 6-month plan for ${stage || "university student"}`,
@@ -245,8 +325,8 @@ export async function POST(request) {
     const lang = body?.lang === "ur" ? "ur" : "en";
     const langInstruction =
       lang === "ur"
-        ? "Write descriptions in clear Roman Urdu (keep technical skill names in English)."
-        : "Write in clear, encouraging English.";
+        ? "LANGUAGE RULE (STRICT): Write ALL titles, subtitles, descriptions, mini-projects, and advice in natural Roman Urdu (Urdu written in Latin English alphabet, e.g. 'Yeh aap ke liye behtareen plan hai'). Keep only technical tool/course names (Python, React, SQL, Coursera) in English. Never use Urdu script."
+        : "LANGUAGE RULE (STRICT): Write EVERY single field strictly in clear, natural English ONLY. Do NOT use any Urdu or Roman Urdu words.";
 
     if (action === "career") {
       const answers = body?.answers || {};
@@ -264,11 +344,11 @@ export async function POST(request) {
       try {
         const raw = await askDNotifierAI(prompt, 15000);
         const parsed = CareerSchema.parse(JSON.parse(stripMarkdownFences(raw)));
-        return Response.json({ ok: true, source: "ai", ...parsed }, { status: 200 });
+        return Response.json({ ok: true, source: "ai", lang, ...parsed }, { status: 200 });
       } catch (err) {
         console.error("[/api/roadmap] career AI failed:", err?.message || err);
         return Response.json(
-          { ok: true, source: "fallback", ...fallbackCareers(answers) },
+          { ok: true, source: "fallback", lang, ...fallbackCareers(answers) },
           { status: 200 }
         );
       }
@@ -291,11 +371,11 @@ export async function POST(request) {
       try {
         const raw = await askDNotifierAI(prompt, 15000);
         const parsed = ProjectsSchema.parse(JSON.parse(stripMarkdownFences(raw)));
-        return Response.json({ ok: true, source: "ai", ...parsed }, { status: 200 });
+        return Response.json({ ok: true, source: "ai", lang, ...parsed }, { status: 200 });
       } catch (err) {
         console.error("[/api/roadmap] projects AI failed:", err?.message || err);
         return Response.json(
-          { ok: true, source: "fallback", ...fallbackProjects(level, tech, targetCareer) },
+          { ok: true, source: "fallback", lang, ...fallbackProjects(level, tech, targetCareer) },
           { status: 200 }
         );
       }
@@ -318,11 +398,11 @@ export async function POST(request) {
     try {
       const raw = await askDNotifierAI(prompt, 16000);
       const parsed = RoadmapSchema.parse(JSON.parse(stripMarkdownFences(raw)));
-      return Response.json({ ok: true, source: "ai", roadmap: parsed }, { status: 200 });
+      return Response.json({ ok: true, source: "ai", lang, roadmap: { ...parsed, lang } }, { status: 200 });
     } catch (err) {
       console.error("[/api/roadmap] roadmap AI failed:", err?.message || err);
       return Response.json(
-        { ok: true, source: "fallback", roadmap: fallbackRoadmap(goal, stage) },
+        { ok: true, source: "fallback", lang, roadmap: { ...fallbackRoadmap(goal, stage, lang), lang } },
         { status: 200 }
       );
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -190,8 +190,24 @@ export default function DashboardHome({
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
   const [chatReply, setChatReply] = useState(
-    "Hey! Welcome to Talash. You don't need everything figured out today — ask me about careers, roadmaps, or global opportunities!"
+    lang === "ur"
+      ? "Assalam-o-Alaikum! Talash AI mein khush amdeed. Mujh se career, roadmap, scholarships ya global internships ke bare mein kuch bhi poochein!"
+      : "Hey! Welcome to Talash. You don't need everything figured out today — ask me about careers, roadmaps, or global opportunities!"
   );
+
+  useEffect(() => {
+    setChatReply((prev) => {
+      if (
+        prev.startsWith("Hey! Welcome to Talash.") ||
+        prev.startsWith("Assalam-o-Alaikum! Talash AI")
+      ) {
+        return lang === "ur"
+          ? "Assalam-o-Alaikum! Talash AI mein khush amdeed. Mujh se career, roadmap, scholarships ya global internships ke bare mein kuch bhi poochein!"
+          : "Hey! Welcome to Talash. You don't need everything figured out today — ask me about careers, roadmaps, or global opportunities!";
+      }
+      return prev;
+    });
+  }, [lang]);
 
   const stageMeta =
     STAGES.find((s) => s.id === studentStage) || STAGES[2];

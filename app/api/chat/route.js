@@ -26,7 +26,9 @@ export async function POST(request) {
 
     const prompt = [
       "You are Talash AI Career Assistant inside a student opportunity dashboard.",
-      `Reply concisely in 2-3 helpful sentences in ${lang === "ur" ? "Roman Urdu" : "English"}.`,
+      lang === "ur"
+        ? "LANGUAGE RULE (STRICT): Reply concisely in 2-3 helpful sentences strictly in natural Roman Urdu (Urdu written in Latin script). Keep technical names in English."
+        : "LANGUAGE RULE (STRICT): Reply concisely in 2-3 helpful sentences strictly in clear English ONLY. Do NOT use Urdu or Roman Urdu.",
       "Recommend concrete next steps (e.g., uploading CV, opening AI Copilot, or checking specific matching opportunities from the catalog below).",
       "",
       `Student Profile: ${JSON.stringify(profile)}`,

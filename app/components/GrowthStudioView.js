@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -93,6 +93,7 @@ export default function GrowthStudioView({
     people: "somewhat",
   });
   const [careers, setCareers] = useState([]);
+  const [careersLang, setCareersLang] = useState(null);
   const [compareIds, setCompareIds] = useState([]);
   const [loadingCareer, setLoadingCareer] = useState(false);
 
@@ -104,10 +105,30 @@ export default function GrowthStudioView({
   const [projCareer, setProjCareer] = useState("AI / Software Engineer");
   const [projTime, setProjTime] = useState("2-3 weeks");
   const [projects, setProjects] = useState([]);
+  const [projectsLang, setProjectsLang] = useState(null);
   const [loadingProjects, setLoadingProjects] = useState(false);
 
-  async function generateRoadmap(customGoal) {
+  const lastAutoLangRef = useRef("");
+
+  useEffect(() => {
+    const key = `${subTab}:${lang}`;
+    if (lastAutoLangRef.current === key) return;
+
+    if (subTab === "roadmap" && roadmapData && roadmapData.lang !== lang && !loadingRoadmap) {
+      lastAutoLangRef.current = key;
+      generateRoadmap(goalInput, lang);
+    } else if (subTab === "career" && careers.length > 0 && careersLang !== lang && !loadingCareer) {
+      lastAutoLangRef.current = key;
+      runCareerDiscovery(lang);
+    } else if (subTab === "projects" && projects.length > 0 && projectsLang !== lang && !loadingProjects) {
+      lastAutoLangRef.current = key;
+      generateProjects(lang);
+    }
+  }, [lang, subTab, roadmapData?.lang]);
+
+  async function generateRoadmap(customGoal, overrideLang) {
     const targetGoal = (typeof customGoal === "string" ? customGoal : goalInput).trim();
+    const targetLang = overrideLang || lang;
     if (!targetGoal) return;
     setLoadingRoadmap(true);
     try {
@@ -119,7 +140,7 @@ export default function GrowthStudioView({
           goal: targetGoal,
           stage: studentStage,
           currentSkills: profile.skillsList?.join(", ") || "Beginner",
-          lang,
+          lang: targetLang,
         }),
       });
       const data = await res.json();
@@ -127,8 +148,13 @@ export default function GrowthStudioView({
         onNotifyToast?.("Could not generate roadmap.", "error");
         return;
       }
-      setRoadmapData({ ...data.roadmap, source: data.source });
-      onNotifyToast?.("Personalized 6-month roadmap ready!", "success");
+      setRoadmapData({ ...data.roadmap, lang: targetLang, source: data.source });
+      onNotifyToast?.(
+        targetLang === "ur"
+          ? "6-month roadmap Roman Urdu mein tayar hai!"
+          : "Personalized 6-month roadmap ready in English!",
+        "success"
+      );
     } catch {
       onNotifyToast?.("Roadmap request failed.", "error");
     } finally {
@@ -136,7 +162,8 @@ export default function GrowthStudioView({
     }
   }
 
-  async function runCareerDiscovery() {
+  async function runCareerDiscovery(overrideLang) {
+    const targetLang = typeof overrideLang === "string" ? overrideLang : lang;
     setLoadingCareer(true);
     try {
       const res = await fetch("/api/roadmap", {
@@ -146,7 +173,7 @@ export default function GrowthStudioView({
           action: "career",
           answers,
           stage: studentStage,
-          lang,
+          lang: targetLang,
         }),
       });
       const data = await res.json();
@@ -155,6 +182,7 @@ export default function GrowthStudioView({
         return;
       }
       setCareers(data.careers);
+      setCareersLang(targetLang);
       setCompareIds(data.careers.slice(0, 2).map((c) => c.id));
     } catch {
       onNotifyToast?.("Career discovery failed.", "error");
@@ -163,7 +191,8 @@ export default function GrowthStudioView({
     }
   }
 
-  async function generateProjects() {
+  async function generateProjects(overrideLang) {
+    const targetLang = typeof overrideLang === "string" ? overrideLang : lang;
     setLoadingProjects(true);
     try {
       const res = await fetch("/api/roadmap", {
@@ -175,7 +204,7 @@ export default function GrowthStudioView({
           tech: projTech,
           targetCareer: projCareer,
           timeAvailable: projTime,
-          lang,
+          lang: targetLang,
         }),
       });
       const data = await res.json();
@@ -184,6 +213,7 @@ export default function GrowthStudioView({
         return;
       }
       setProjects(data.projects);
+      setProjectsLang(targetLang);
     } catch {
       onNotifyToast?.("Project generator failed.", "error");
     } finally {

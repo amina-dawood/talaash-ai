@@ -78,8 +78,8 @@ export async function POST(request) {
 
     const langLine =
       lang === "ur"
-        ? "Write in clear Roman Urdu (or English with Roman Urdu guidance where formal CVs/letters require English)."
-        : "Write in clear, crisp professional English.";
+        ? "LANGUAGE RULE (STRICT): Write strictly in clear Roman Urdu (Urdu in Latin script) so the student can understand easily; keep formal section headings clear."
+        : "LANGUAGE RULE (STRICT): Write strictly in clear, crisp professional English ONLY. Do NOT include any Urdu or Roman Urdu.";
 
     const prompt = [
       "You are TALAASH AI Application Copilot.",
