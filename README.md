@@ -2,6 +2,10 @@
 
 Match scholarships, internships, jobs, and tenders to a user's profile using Next.js App Router, DNotifier AI (with deterministic keyword & type-intent fallback), and DNotifier messaging.
 
+## Technology Partner
+
+AI matching and messaging are powered by [DNotifier](https://www.dnotifier.com/).
+
 ## Features
 
 - **Intent-Aware Type Filtering:** Automatically detects desired opportunity types (`scholarship`, `internship`, `job`, `tender`) from interests/degree or uses explicit multi-select type chips.
